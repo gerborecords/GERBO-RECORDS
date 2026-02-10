@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERBO RECORDS | Music Production & Distribution</title>
+    
+    <!-- Favicon: الصورة كأيقونة للمتصفح -->
+    <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/2SGfM6rC/Whats-App-Image-2026-02-10-at-5-54-40-AM.jpg">
+
+    <!-- استيراد خطوط جوجل وأيقونات FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary-green: #00ff41; 
+            --dark-green: #008f11;
+            --bg-black: #050505;
+            --bg-dark-gray: #121212;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden; /* منع التمرير الأفقي */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--dark-green);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-green);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-speed);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* =========================================
+           ANIMATIONS
+           ========================================= */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes slideLeft {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 255, 65, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0); }
+        }
+
+        /* كلاس لتشغيل الأنيميشن عند الظهور */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           HEADER & NAVIGATION
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%; /* استخدام نسبة مئوية للملء */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 65, 0.1);
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-green);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo::after {
+            content: 'RECORDS';
+            color: var(--text-white);
+            margin-left: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-green);
+            transition: var(--transition-speed);
+        }
+
+        nav a:hover {
+            color: var(--primary-green);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--text-white);
+            cursor: pointer;
+        }
+
+        /* =========================================
+           NEWS TICKER
+           ========================================= */
+        .news-ticker-container {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: var(--primary-green);
+            color: var(--bg-black);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0, 255, 65, 0.3);
+        }
+
+        .ticker-title {
+            background: var(--bg-black);
+            color: var(--primary-green);
+            padding: 0 20px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 14px;
+            z-index: 2;
+            position: absolute;
+            left: 0;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: slideLeft 25s linear infinite;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .ticker-content span {
+            margin-right: 50px;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .ticker-content span:hover {
+            text-decoration: underline;
+        }
+
+        .ticker-content i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh; /* ملء الشاشة بالكامل */
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.postimg.cc/2SGfM6rC/Whats-App-Image-2026-02-10-at-5-54-40-AM.jpg') no-repeat center center/cover;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 0; /* إزالة الهامش لأننا نملأ الشاشة */
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(40px, 8vw, 80px); /* حجم متجاوب */
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-green);
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: clamp(14px, 2vw, 20px);
+            color: var(--text-gray);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* تحسين زر CTA */
+        .cta-btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: transparent;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* أنيميشن مرن */
+            cursor: pointer;
+            animation: fadeIn 2.5s ease-out;
+            z-index: 1;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--primary-green);
+            transition: 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-btn:hover {
+            color: var(--bg-black);
+            transform: scale(1.1); /* تكبير الزر */
+            box-shadow: 0 0 25px var(--primary-green); /* توهج */
+        }
+
+        .cta-btn:hover::before {
+            width: 100%;
+        }
+
+        /* =========================================
+           STATS SECTION
+           ========================================= */
+        .stats-section {
+            width: 100%;
+            padding: 60px 5%;
+            background: #000;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            border-bottom: 1px solid #222;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(30px, 5vw, 50px);
+            color: var(--primary-green);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            text-transform: uppercase;
+            font-size: clamp(12px, 2vw, 14px);
+            letter-spacing: 1px;
+        }
+
+        /* =========================================
+           SECTIONS GENERAL
+           ========================================= */
+        section {
+            padding: 100px 5%; /* استخدام نسب مئوية للملء */
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(30px, 5vw, 40px);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 span {
+            color: var(--primary-green);
+        }
+
+        .section-title .line {
+            width: 80px;
+            height: 4px;
+            background: var(--primary-green);
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           LATEST RELEASES (Grid)
+           ========================================= */
+        .releases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .release-card {
+            background: var(--bg-dark-gray);
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .release-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-green);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.1);
+        }
+
+        .release-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: 0.4s;
+            display: block;
+        }
+
+        .release-card:hover .release-img {
+            opacity: 0.8;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 350px;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .release-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .play-btn {
+            font-size: 60px;
+            color: var(--primary-green);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .release-info {
+            padding: 20px;
+        }
+
+        .release-info h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .release-info p {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .platform-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .platform-links a {
+            font-size: 20px;
+            color: var(--text-gray);
+        }
+
+        .platform-links a:hover {
+            color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           DISABLED CARD STYLE (غير متوفر)
+           ========================================= */
+        .disabled-card {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .disabled-card:hover {
+            transform: none !important;
+            border-color: #333 !important;
+            box-shadow: none !important;
+        }
+
+        .unavailable-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            border: 2px solid #ff4444;
+            color: #ff4444;
+            padding: 5px 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 18px;
+            background: rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        /* =========================================
+           SERVICES SECTION
+           ========================================= */
+        .services-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .service-box {
+            flex: 1 1 300px;
+            background: var(--bg-dark-gray);
+            padding: 40px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-box:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .service-box h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .service-box p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* =========================================
+           CONTACT SECTION
+           ========================================= */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            width: 100%;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1 1 400px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-dark-gray);
+            border: 1px solid var(--primary-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-green);
+            font-size: 20px;
+            margin-right: 20px;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .contact-item:hover i {
+            background: var(--primary-green);
+            color: var(--bg-black);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-dark-gray);
+            border: none;
+            border-bottom: 2px solid #333;
+            color: #fff;
+            font-family: inherit;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-bottom-color: var(--primary-green);
+            background: #1a1a1a;
+        }
+
+        .submit-btn {
+            background: var(--primary-green);
+            color: var(--bg-black);
+            border: none;
+            padding: 15px 40px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 16px;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark-green);
+            color: #fff;
+            box-shadow: 0 0 15px var(--primary-green);
+        }
+
+        /* رسالة التنبيه (Toast) */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-green);
+            color: var(--bg-black);
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: 0.5s;
+            z-index: 2000;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background: #000;
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid #333;
+            width: 100%;
+        }
+
+        .footer-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-dark-gray);
+            color: #fff;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            margin: 0 5px;
+            font-size: 18px;
+            position: relative;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-green);
+            color: var(--bg-black);
+            transform: translateY(-5px);
+        }
+
+        .twitter-disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .twitter-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .twitter-tooltip {
+            visibility: hidden;
+            width: 140px;
+            background-color: var(--primary-green);
+            color: #000;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .twitter-wrapper:hover .twitter-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .twitter-wrapper:hover i {
+            animation: shake 0.5s;
+            color: #ff4444;
+        }
+
+        .copyright {
+            color: var(--text-gray);
+            font-size: 12px;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+           ========================================= */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            
+            nav {
+                position: absolute;
+                top: 70px;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--bg-black);
+                border-left: 1px solid var(--primary-green);
+                padding: 40px;
+                transition: 0.4s;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .ticker-title {
+                position: relative;
+                background: transparent;
+                color: var(--bg-black);
+                padding-right: 10px;
+                border-right: 2px solid var(--bg-black);
+                margin-right: 10px;
+            }
+
+            .news-ticker-container {
+                top: 70px;
+            }
+            
+            .hero-content h1 {
+                font-size: 40px;
+            }
+            .hero-content h1 span {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Gerbo</div>
+        <div class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="navbar">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#releases">Releases</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- News Ticker -->
+    <div class="news-ticker-container">
+        <div class="ticker-title">STREAM NOW:</div>
+        <div class="ticker-content">
+            <span onclick="window.open('https://open.spotify.com', '_blank')"><i class="fab fa-spotify"></i> Spotify</span>
+            <span onclick="window.open('https://play.anghami.com', '_blank')"><i class="fab fa-anghami"></i> Anghami</span>
+            <span onclick="window.open('https://www.deezer.com', '_blank')"><i class="fab fa-deezer"></i> Deezer</span>
+            <span onclick="window.open('https://music.youtube.com', '_blank')"><i class="fab fa-youtube"></i> YouTube Music</span>
+            <span onclick="window.open('https://www.tiktok.com', '_blank')"><i class="fab fa-tiktok"></i> TikTok</span>
+            <span onclick="window.open('https://music.apple.com', '_blank')"><i class="fab fa-apple"></i> Apple Music</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Sound Of <br><span>Future</span></h1>
+            <p>Gerbo Records is your ultimate partner in music production and global distribution. We bring your sound to the world.</p>
+            <button class="cta-btn" onclick="document.getElementById('releases').scrollIntoView()">Discover Music</button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section reveal">
+        <div class="stat-box">
+            <span class="stat-number" data-target="0">0</span>
+            <span class="stat-label">Collaborations</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number" data-target="0">0</span>
+            <span class="stat-label">Song releases</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number" data-target="0">0</span>
+            <span class="stat-label">Completed projects</span>
+        </div>
+    </section>
+
+    <!-- Latest Releases -->
+    <section id="releases">
+        <div class="section-title reveal">
+            <h2>Latest <span>Releases</span></h2>
+            <div class="line"></div>
+        </div>
+        <div class="releases-grid">
+            
+            <!-- Real Release: Schizophrenia -->
+            <div class="release-card reveal">
+                <div style="position: relative;">
+                    <img src="https://i.postimg.cc/C1gMp2X2/Whats-App-Image-2026-02-10-at-6-30-35-AM.jpg" alt="Schizophrenia Album Art" class="release-img">
+                    <div class="play-overlay">
+                        <!-- هنا وضعت روابط حقيقية -->
+                        <div class="platform-links" style="justify-content: center; gap: 20px; flex-direction: column;">
+                            <a href="https://open.spotify.com/album/05SohSbwI7gG18WuQlAdXL?si=nKE4d95ATFi5TAhK9rV1eg" target="_blank" title="Spotify"><i class="fab fa-spotify"></i> Spotify</a>
+                            <a href="https://music.apple.com/us/song/schizophrenia/1874901666" target="_blank" title="Apple Music"><i class="fab fa-apple"></i> Apple Music</a>
+                            <a href="https://youtube.com/playlist?list=PLXcSEfVh_KpcRSmzpgtqExMc3at4D8uOv&si=ToWehGUsGV3zLbqS" target="_blank" title="YouTube"><i class="fab fa-youtube"></i> YouTube</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="release-info">
+                    <h3>Schizophrenia</h3>
+                    <p>Latest Single</p>
+                    <div class="platform-links">
+                        <a href="https://open.spotify.com/album/05SohSbwI7gG18WuQlAdXL?si=nKE4d95ATFi5TAhK9rV1eg" target="_blank"><i class="fab fa-spotify"></i></a>
+                        <a href="https://music.apple.com/us/song/schizophrenia/1874901666" target="_blank"><i class="fab fa-apple"></i></a>
+                        <a href="https://youtube.com/playlist?list=PLXcSEfVh_KpcRSmzpgtqExMc3at4D8uOv&si=ToWehGUsGV3zLbqS" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unavailable Release 1 -->
+            <div class="release-card reveal disabled-card">
+                <div class="unavailable-badge">Unavailable</div>
+                <div style="position: relative;">
+                    <img src="https://picsum.photos/seed/unavail1/400/400" alt="Coming Soon" class="release-img">
+                    <div class="play-overlay">
+                        <i class="fas fa-lock play-btn"></i>
+                    </div>
+                </div>
+                <div class="release-info">
+                    <h3>Coming Soon</h3>
+                    <p>Currently Unavailable</p>
+                    <div class="platform-links">
+                        <span style="color: #555;"><i class="fas fa-ban"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unavailable Release 2 -->
+            <div class="release-card reveal disabled-card">
+                <div class="unavailable-badge">Unavailable</div>
+                <div style="position: relative;">
+                    <img src="https://picsum.photos/seed/unavail2/400/400" alt="Coming Soon" class="release-img">
+                    <div class="play-overlay">
+                        <i class="fas fa-lock play-btn"></i>
+                    </div>
+                </div>
+                <div class="release-info">
+                    <h3>Coming Soon</h3>
+                    <p>Currently Unavailable</p>
+                    <div class="platform-links">
+                        <span style="color: #555;"><i class="fas fa-ban"></i></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background: #0f0f0f;">
+        <div class="section-title reveal">
+            <h2>Our <span>Services</span></h2>
+            <div class="line"></div>
+        </div>
+        <div class="services-container">
+            <div class="service-box reveal">
+                <i class="fas fa-microphone-lines service-icon"></i>
+                <h3>Music Production</h3>
+                <p>State-of-the-art studios and top producers to help you create your next hit.</p>
+            </div>
+            <div class="service-box reveal">
+                <i class="fas fa-globe service-icon"></i>
+                <h3>Global Distribution</h3>
+                <p>We distribute your music to all major platforms: Spotify, Anghami, Deezer, and more.</p>
+            </div>
+            <div class="service-box reveal">
+                <i class="fas fa-bullhorn service-icon"></i>
+                <h3>Marketing & PR</h3>
+                <p>Strategic campaigns to get your music heard by the right audience worldwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-title reveal">
+            <h2>Get In <span>Touch</span></h2>
+            <div class="line"></div>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info reveal">
+                <p style="margin-bottom: 30px; color: #ccc;">Are you an artist looking for a label? Or do you have a query? Reach out to Gerbo Records.</p>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Currently Unavailable</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>gerborecords@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+20 115 283 0940</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form reveal">
+                <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="subject" class="form-control" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" class="form-control" rows="5" placeholder="Message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">GERBO RECORDS</div>
+        <div class="social-links">
+            <a href="https://www.facebook.com/gerborecords?locale=ar_AR" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/gerborecords/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+            <div class="twitter-wrapper">
+                <a href="javascript:void(0)" class="twitter-disabled" onclick="showToast('Twitter is currently unavailable!')">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <span class="twitter-tooltip">Unavailable</span>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 Gerbo Records. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="toast">Message Sent Successfully!</div>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('active');
+        }
+
+        // 2. Scroll Animation (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 3. Stats Counter Animation
+        const statsSection = document.querySelector('.stats-section');
+        let statsStarted = false;
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && !statsStarted) {
+                const counters = document.querySelectorAll('.stat-number');
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const increment = target / 100;
+                    
+                    const updateCounter = () => {
+                        const c = +counter.innerText;
+                        if(c < target) {
+                            counter.innerText = Math.ceil(c + increment);
+                            setTimeout(updateCounter, 20);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCounter();
+                });
+                statsStarted = true;
+            }
+        });
+
+        if(statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // 4. Form Handling via Mailto
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            const mailtoLink = `mailto:gerborecords@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
+            
+            window.location.href = mailtoLink;
+            
+            showToast("Opening your email client...");
+            event.target.reset();
+        }
+
+        // 5. Toast Notification Function
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 6. Header Background on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(0,0,0,0.95)';
+                header.style.padding = '15px 5%'; // استخدام نسبة مئوية
+            } else {
+                header.style.background = 'rgba(5, 5, 5, 0.8)';
+                header.style.padding = '20px 5%';
+            }
+        });
+    </script>
+</body>
+</html>
